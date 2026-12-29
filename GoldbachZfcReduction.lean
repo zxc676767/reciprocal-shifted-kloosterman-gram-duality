@@ -1,0 +1,3 @@
+import GoldbachZfcReduction.Paper8MultiParsevalAndLinearShift
+import GoldbachZfcReduction.Paper8DegreeFiveMomentAndMobiusHyperbola
+import GoldbachZfcReduction.Paper8BezoutProjectiveSheafAndGramDuality
