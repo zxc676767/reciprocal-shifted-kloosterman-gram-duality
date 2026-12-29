@@ -15,7 +15,7 @@ Standalone Lean 4 v4.15.0 + Mathlib4 v4.15.0 formalization of Theorem 1.1 (Unive
 Rank-`m` Multi-Parseval Recurrence, Full-vs-Invertible Shift Subtraction, Finite Cauchy--Schwarz,
 Two-Sided Nyquist Sandwich, and Zero-Mean Exact `p^m * L2` Saturation) and Theorem 1.2 (Exact
 Finite-Field Linear Shifted `Kl_2` Orthogonality-Locus Phase & Parameter Recombination, Diagonal
-`a1 = a2` Ramanujan `-1` Collapse, Six-Anchor Skew-Toric Product Locking, and `69D` Row 3 `Split A`
+`a1 = a2` Ramanujan `-1` Collapse, Six-Anchor Skew-Toric Product Locking, and five-slot Type-II Row 3 `Split A`
 Dual-Frequency Semi-Diagonal Clearance `<= -7875 / 1000000 < 0`).
 
 Contains 18 machine-checked ZFC theorem declarations with zero custom axioms.
@@ -224,7 +224,7 @@ theorem paper8_thm1_1_zero_mean_exact_saturation
   exact (mul_eq_zero.mp hprod0).resolve_left hcoef_ne
 
 /-- Theorem 1.1(8): Explicit rank-`1` (`m = 1`) and rank-`2` (`m = 2`) recurrence specializations
-and `69D` Row 3 sub-modulus Nyquist margin `sigma - (1 - eta3) >= 828 / 10000 > 0`. -/
+and five-slot Type-II Row 3 sub-modulus Nyquist margin `sigma - (1 - eta3) >= 828 / 10000 > 0`. -/
 theorem paper8_thm1_1_rank1_and_rank2_explicit_specializations
     {R : Type*} [CommRing R] (p L2 S_sq : R)
     (sigma eta3 : ℝ)
@@ -435,7 +435,7 @@ theorem paper8_thm1_2_six_anchor_skew_toric_product_locking
           h1 ^ 3 * (A * B * be1 * be2), ?_⟩
   ring
 
-/-- Theorem 1.2(8): `69D` Row 3 `Split A` dual-frequency semi-diagonal clearance
+/-- Theorem 1.2(8): five-slot Type-II Row 3 `Split A` dual-frequency semi-diagonal clearance
 `(sig - 2*u + eta3 - 1) / 2 <= -7875 / 1000000 < 0` across `sig <= 0.5110`, `u >= 0.0840`,
 `eta3 <= 0.64125` (and `-29 / 1000` at the symmetric benchmark `(0.5110, 0.0845, 0.6000)`). -/
 theorem paper8_thm1_2_row3_split_a_semidiagonal_clearance

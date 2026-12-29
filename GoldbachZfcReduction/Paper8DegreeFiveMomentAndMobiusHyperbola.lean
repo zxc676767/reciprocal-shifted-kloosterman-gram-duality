@@ -181,7 +181,7 @@ theorem paper8_thm1_3_diagonal_dominates_offdiagonal_and_naive_bound
   exact ⟨by linarith, by nlinarith⟩
 
 /-- Theorem 1.3(10): Concrete `r = 7` (`9685 < 12348`) and `r = 11` (`117297 < 133100`) exact
-evaluations alongside `69D` Row 3 fifth-power cofactor dominance `t - 5*u = sig - 6*u >= 33/10000`. -/
+evaluations alongside five-slot Type-II Row 3 fifth-power cofactor dominance `t - 5*u = sig - 6*u >= 33/10000`. -/
 theorem paper8_thm1_3_concrete_r7_and_r11_evaluations
     (u t sig : ℝ)
     (hsig_eq : sig = u + t)
@@ -365,7 +365,7 @@ theorem paper8_thm1_4_r11_bijection_vs_r7_cubic_kernel :
          ⟨Int.dvd_of_emod_eq_zero (by norm_num),
           Int.dvd_of_emod_eq_zero (by norm_num)⟩⟩
 
-/-- Theorem 1.4(9): Gauss--Jacobi Bezout-strip decoupling conservation penalty across `69D` Row 3
+/-- Theorem 1.4(9): Gauss--Jacobi Bezout-strip decoupling conservation penalty across five-slot Type-II Row 3
 (`sig >= 0.5103`, `u >= 0.0840`): `+u / 4 >= 21 / 1000` rebounds `sig - 1/2` to `>= 313 / 10000`. -/
 theorem paper8_thm1_4_gauss_jacobi_decoupling_penalty
     (sig u : ℝ)

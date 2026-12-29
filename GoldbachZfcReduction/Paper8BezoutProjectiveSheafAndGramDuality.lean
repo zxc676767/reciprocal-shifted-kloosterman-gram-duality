@@ -20,7 +20,7 @@ Theorem 1.6 (Dual-Ratio Linear Bijection `(y1, y2) <-> (d1, d2)` with Disjoint E
 `3`-Term Inclusion-Exclusion, Universal Finite-Matrix Frobenius Gram-Trace Duality
 `Tr((M * M^T)^2) = Tr((M^T * M)^2)` & Hermitian Duality, Pure-ZFC Degree-`11` Fourth-Moment Bound
 `<= r^11 + 8*r^10` Proving `O(r^7)` Mean-Square Correlation, Concrete `2 x 3` Gram-Trace Witness
-`207 = 207`, and Complementary `Split A / Split B` `69D` Row 3 Partition & Degenerate Clearances).
+`207 = 207`, and Complementary `Split A / Split B` five-slot Type-II Row 3 Partition & Degenerate Clearances).
 
 Contains 20 machine-checked ZFC theorem declarations with zero custom axioms.
 -/
@@ -590,7 +590,7 @@ theorem paper8_thm1_6_concrete_2x3_gram_trace_duality_witness :
     ((10 : ℤ) ^ 2 + 4 ^ 2 + 5 ^ 2 + 2 * (2 ^ 2 + 5 ^ 2 + (-2) ^ 2) = 207) := by
   exact ⟨by norm_num, by norm_num⟩
 
-/-- Theorem 1.6(7): Complementary `Split A / Split B` `69D` Row 3 partition along
+/-- Theorem 1.6(7): Complementary `Split A / Split B` five-slot Type-II Row 3 partition along
 `eta3_star = 3 * sig + u - 1`: Zone I (`eta3 <= 3*sig + u - 1`) certifies `Split B` sub-vertex
 margins `>= +0.085000 > 0` (double twist) and `>= +0.298000 > 0` (single twist), while Zone II
 (`3*sig + u - 1 < eta3`) certifies simultaneous negativity of `Split A` true and dual diagonals. -/
@@ -620,7 +620,7 @@ theorem paper8_thm1_6_row3_complementary_split_a_split_b_partition
 
 /-- Theorem 1.6(8): Zone II sub-half saving threshold `theta > 11 / 42 < 1 / 2`:
 full square-root saving `theta = 1 / 2` gives `(sig - 1/2) - u/4 <= -1/100 < 0`, and every
-`theta > 11 / 42` forces `(sig - 1/2) - theta * (u / 2) < 0` across `69D` Row 3. -/
+`theta > 11 / 42` forces `(sig - 1/2) - theta * (u / 2) < 0` across five-slot Type-II Row 3. -/
 theorem paper8_thm1_6_zone2_subhalf_saving_threshold
     (sig u theta : ℝ)
     (hsig : sig ≤ 5110 / 10000)
@@ -633,7 +633,7 @@ theorem paper8_thm1_6_zone2_subhalf_saving_threshold
   have h1 : (11 / 42) * (u / 2) < theta * (u / 2) := by nlinarith
   linarith
 
-/-- Theorem 1.6(9): Unconditional `69D` Row 3 negative clearances across cubic collision
+/-- Theorem 1.6(9): Unconditional five-slot Type-II Row 3 negative clearances across cubic collision
 (`v1^3 ≡ v2^3`), antipodal sum collision (`v1 + v2 ≡ 0`, `w*(-1) = 1/2`), and anchor-congruence
 diagonal (`(y1, y2) ≡ (y1', y2')`) strata (`<= -1 / 100 < 0` and `<= -52 / 1000 < 0`). -/
 theorem paper8_thm1_6_cubic_antipodal_and_anchor_diagonal_clearances
@@ -651,7 +651,7 @@ theorem paper8_thm1_6_cubic_antipodal_and_anchor_diagonal_clearances
 
 /-- Theorem 1.6(10): Zone II shared-`v1` multi-shift semi-diagonal clearance
 `1 - 2 * sig <= -206 / 10000 < 0` (amplitude `<= -103 / 10000 < 0`) and scale-dominance
-hierarchy `V > Y > R^4` across `69D` Row 3. -/
+hierarchy `V > Y > R^4` across five-slot Type-II Row 3. -/
 theorem paper8_thm1_6_zone2_multishift_and_scale_dominance_clearances
     (u t sig eta3 : ℝ)
     (hsig_eq : sig = u + t)
