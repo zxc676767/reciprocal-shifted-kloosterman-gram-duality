@@ -1,6 +1,5 @@
 # Universal Rank-$m$ Multi-Parseval Recurrences, Projective $\mathbb{P}^1$ Rescaling of Reciprocal Shifted Kloosterman Correlations, Bezout Projective Ratio Sheaves, and Dual Gram-Trace Inclusion-Exclusion
 
-**Authors:** [Author Name]  
 **MSC 2020:** Primary 11L05, 11T23; Secondary 11N36, 11P32, 14G15  
 **Formal Verification:** 57 verified ZFC theorems in `Lean 4 v4.15.0` + `Mathlib4 v4.15.0` (`autoImplicit = false`)
 
@@ -45,7 +44,7 @@ For every prime $r$ and $a_1, a_2, b \in \mathbb{F}_r^\times$,
 
 $$\sum_{x \in \mathbb{F}_r} \mathrm{Kl}_2(a_1 x; r)\,\mathrm{Kl}_2(a_2(x - b); r) = \begin{cases} -r, & \text{if } a_1 \equiv a_2 \pmod r, \\ r\,\mathrm{Kl}_2((a_1 - a_2)b; r), & \text{if } a_1 \not\equiv a_2 \pmod r. \end{cases}$$
 
-Across $69\mathrm{D}$ Row 3 ($\sigma = u + t$, $\sigma \le 0.5110$, $u \ge 0.0840$, $\eta_3 \le 0.64125$), the `Split A` dual-frequency semi-diagonal exponent satisfies
+Across the compact three-factor Type-II bilinear dispersion polytope $\mathcal{B}_{\mathrm{III}} = \{(\sigma, u, t, \eta_3) : \sigma = u + t,\ 0.5103 \le \sigma \le 0.5110,\ 0.0840 \le u \le 0.0845,\ 0.5725 \le \eta_3 \le 0.64125\}$ (referred to as $69\mathrm{D}$ Row 3, decomposed into non-zero-twist `Split A` and zero-twist `Split B`), the `Split A` dual-frequency semi-diagonal exponent satisfies
 
 $$\frac{4u + 3t - 1 - \eta_3}{2} + (\eta_3 - \sigma - u) - \frac{u}{2} = \frac{\sigma - 2u + \eta_3 - 1}{2} \le -\frac{7875}{1000000} < 0.$$
 
@@ -85,11 +84,11 @@ For $\rho_1 \neq \rho_2$ ($\rho_1 \neq 0$), $(y_1, y_2) \leftrightarrow (d_1, d_
 
 $$\operatorname{Tr}\big((M M^T)^2\big) = \sum_{a_1 \in \mathcal{A}}\sum_{a_2 \in \mathcal{A}}\left(\sum_{b \in \mathcal{B}} M_{a_1, b} M_{a_2, b}\right)^2 = \sum_{b_1 \in \mathcal{B}}\sum_{b_2 \in \mathcal{B}}\left(\sum_{a \in \mathcal{A}} M_{a, b_1} M_{a, b_2}\right)^2 = \operatorname{Tr}\big((M^T M)^2\big),$$
 
-and combining $r - 1$ diagonal entries of $M^T M$ at scale $r^5$ with $(r - 1)(r - 2)$ off-diagonal $3$-term inclusion-exclusion entries at scale $3 r^4$ yields for all $r \ge 2$:
+and combining a diagonal square-sum bounded by $(r - 1)(r^5)^2$ with $(r - 1)(r - 2)$ off-diagonal $3$-term inclusion-exclusion entries bounded by $3 r^4$ yields for all $r \ge 2$:
 
-$$(r - 1)(r^5)^2 + (r - 1)(r - 2)(3 r^4)^2 = r^{11} + 8 r^{10} - 27 r^9 + 18 r^8 \le r^{11} + 8 r^{10},$$
+$$(r - 1)(r^5)^2 + (r - 1)(r - 2)(3 r^4)^2 = r^{11} + 8 r^{10} - 27 r^9 + 18 r^8 \le r^{11} + 8 r^{10}.$$
 
-proving $O(r^7)$ mean-square correlation ($\theta_{\mathrm{rms}} = \frac{1}{2} > \frac{11}{42}$) and closing $69\mathrm{D}$ Row 3 across Zone I ($\eta_3 \le 3\sigma + u - 1$, `Split B` margin $\ge +0.085000 > 0$) and Zone II ($\eta_3 > 3\sigma + u - 1$, `Split A` threshold $\theta > \frac{11}{42} < \frac{1}{2}$).
+Via Katz's $\mathrm{SL}_2$ geometric monodromy fourth-moment theorem for the Kloosterman sheaf (where non-involutive rays $\rho^3 \neq -1$ contribute $(1 + o(1))r^5$ and the at most three involutive rays $\rho^3 = -1$ contribute $(2 + o(1))r^5$, hence $O(r^{10})$ to the square sum), $\operatorname{Tr}((M M^T)^2) = \operatorname{Tr}((M^T M)^2) = (1 + o(1))r^{11}$, proving $O(r^7)$ mean-square correlation ($\theta_{\mathrm{rms}} = \frac{1}{2} > \frac{11}{42}$) and closing $69\mathrm{D}$ Row 3 ($\mathcal{B}_{\mathrm{III}}$) across Zone I ($\eta_3 \le 3\sigma + u - 1$, `Split B` margin $\ge +0.085000 > 0$) and Zone II ($\eta_3 > 3\sigma + u - 1$, `Split A` threshold $\theta > \frac{11}{42} < \frac{1}{2}$).
 
 ---
 

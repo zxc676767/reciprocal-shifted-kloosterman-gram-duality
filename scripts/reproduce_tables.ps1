@@ -319,6 +319,58 @@ int main() {
         std::printf("  p=%2d | %4dx%2d | Tr((M^T M)^2)=%.4e (relErr=%.2e) | maxOff/(3p^4)=%.4f | OffRMS/p^3.5=%.4f | Gain=%.2fx\n",
             p, nRows, nCols, trDual2, relErr, maxOffDual / (3.0 * p4), rmsOff / p35, p4 / rmsOff);
     }
+
+    // 5. Extended large-prime stress test (p = 53..127) via O(p^2) 3-term inclusion-exclusion
+    const int primes_ext[] = {53, 61, 73, 89, 103, 127};
+    for (int p : primes_ext) {
+        std::vector<int> inv(p, 0);
+        for (int x = 1; x < p; ++x) inv[x] = mod_inv(x, p);
+        std::vector<double> kl2(p, 0.0);
+        for (int a = 0; a < p; ++a) {
+            double s = 0.0;
+            for (int x = 1; x < p; ++x)
+                s += std::cos(2.0 * PI * ((x + (int)((1LL * a * inv[x]) % p)) % p) / p);
+            kl2[a] = s;
+        }
+        std::vector<std::vector<double>> F(p, std::vector<double>(p, 0.0));
+        for (int k1 = 1; k1 < p; ++k1)
+            for (int k2 = 1; k2 < p; ++k2) {
+                double s = 0.0;
+                for (int w = 2; w < p; ++w)
+                    s += kl2[(1LL * k1 * inv[w]) % p] * kl2[(1LL * k2 * inv[w - 1]) % p];
+                F[k1][k2] = s;
+            }
+        auto evalFi = [&](int rho, int d) -> double {
+            if (d == 0) return 0.0;
+            int k1 = (int)((1LL * d * inv[(1LL * rho * rho) % p]) % p);
+            int k2 = (int)((1LL * rho * d) % p);
+            return F[k1][k2];
+        };
+        std::vector<double> colSum(p, 0.0), diagVal(p, 0.0);
+        double trDual2 = 0.0;
+        for (int rho = 1; rho < p; ++rho) {
+            double s1 = 0.0, s2 = 0.0;
+            for (int d = 1; d < p; ++d) { double v = evalFi(rho, d); s1 += v; s2 += v * v; }
+            colSum[rho] = s1;
+            diagVal[rho] = (p - 2.0) * s2;
+            trDual2 += diagVal[rho] * diagVal[rho];
+        }
+        for (int r1 = 1; r1 < p; ++r1)
+            for (int r2 = 1; r2 < p; ++r2) {
+                if (r1 == r2) continue;
+                int rat = (int)((1LL * r2 * inv[r1]) % p);
+                double l1 = 0.0, l2 = 0.0;
+                for (int d = 1; d < p; ++d) {
+                    double f1 = evalFi(r1, d);
+                    l1 += f1 * evalFi(r2, d);
+                    l2 += f1 * evalFi(r2, (int)((1LL * rat * d) % p));
+                }
+                double g = colSum[r1] * colSum[r2] - l1 - l2;
+                trDual2 += g * g;
+            }
+        double polyBound = std::pow((double)p, 11.0) + 8.0 * std::pow((double)p, 10.0);
+        require_true(trDual2 <= polyBound, "Large-prime degree-11 fourth-moment bound failed");
+    }
     return 0;
 }
 '@
